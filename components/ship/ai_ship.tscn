@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvynwqdrltogh"]
+
+[ext_resource type="PackedScene" uid="uid://bvucd73bi1yij" path="res://components/ship/ship.tscn" id="1_ng0mr"]
+[ext_resource type="Script" uid="uid://cccnbfxf43jsc" path="res://components/ship/ai_ship.gd" id="2_nxk2x"]
+
+[node name="AIShip" instance=ExtResource("1_ng0mr")]
+script = ExtResource("2_nxk2x")

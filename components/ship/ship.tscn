@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3 uid="uid://bvucd73bi1yij"]
+
+[ext_resource type="Script" uid="uid://da72smsoxgsdv" path="res://components/ship/ship.gd" id="1_dsbdu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ddre"]
+size = Vector2(33, 114)
+
+[node name="Ship" type="CharacterBody2D"]
+script = ExtResource("1_dsbdu")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = 59.0
+offset_top = -20.0
+offset_right = 99.0
+offset_bottom = 100.0
+rotation = 1.5707964
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+offset_left = 68.0
+offset_top = -10.0
+offset_right = 89.0
+offset_bottom = 15.0
+rotation = 1.5707964
+
+[node name="ColorRect3" type="ColorRect" parent="."]
+offset_left = -13.0
+offset_top = -28.0
+offset_right = 44.0
+offset_bottom = -21.0
+rotation = 1.5707964
+
+[node name="ColorRect4" type="ColorRect" parent="."]
+offset_left = 20.0
+offset_top = -29.0
+offset_right = 77.0
+offset_bottom = -22.0
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 0)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_7ddre")
+
+[node name="CannonRight1" type="Marker2D" parent="."]
+position = Vector2(16, 34)
+rotation = 1.5707964
+
+[node name="CannonRight2" type="Marker2D" parent="."]
+position = Vector2(-17, 34)
+rotation = 1.5707964

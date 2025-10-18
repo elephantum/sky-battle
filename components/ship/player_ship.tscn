@@ -1,12 +1,14 @@
 [gd_scene load_steps=3 format=3 uid="uid://brtk5qop5w8yv"]
 
-[ext_resource type="Script" uid="uid://bc1u17mtf4qo6" path="res://components/ship/player_ship.gd" id="1_ye4q7"]
+[ext_resource type="Script" uid="uid://cn03n7tey68wa" path="res://components/ship/player_ship.gd" id="1_ye4q7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7ddre"]
 size = Vector2(33, 114)
 
 [node name="PlayerShip" type="CharacterBody2D"]
 script = ExtResource("1_ye4q7")
+is_moving = null
+color = null
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(0.5, 0.5)

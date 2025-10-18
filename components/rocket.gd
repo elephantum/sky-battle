@@ -3,8 +3,6 @@ class_name Rocket
 
 const BASE_SPEED = 500  # 500 px/s speed
 
-var Explosion = preload("res://components/explosion.tscn")
-
 func start(pos, rot) -> void:
 	position = pos
 	rotation = rot
@@ -12,15 +10,24 @@ func start(pos, rot) -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	move_and_slide()
+	var collision = move_and_collide(velocity * delta)
+	if collision:
+		var collider = collision.get_collider()
+		if collider is Ship:
+			collider.take_damage()
+		elif collider is Target:
+			collider.take_damage()
+		explode()
 
 func _on_timer_timeout() -> void:
 	explode()
 
+var ExplosionScene = preload("res://components/explosion.tscn")
+
 func explode() -> void:
 	print("Rocket goes boom")
 	queue_free()
-	var explosion = Explosion.instantiate()
+	var explosion = ExplosionScene.instantiate()
 	get_tree().current_scene.add_child(explosion)
 	explosion.position = global_position
 	explosion.rotation = global_rotation

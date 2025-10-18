@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nd71p"]
 size = Vector2(40, 38)
 
-[node name="Target" type="Area2D"]
+[node name="Target" type="StaticBody2D"]
 script = ExtResource("1_v1x26")
 
 [node name="ColorRect" type="ColorRect" parent="."]

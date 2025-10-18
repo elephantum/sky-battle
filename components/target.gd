@@ -1,12 +1,13 @@
-extends Area2D
+extends StaticBody2D
+class_name Target
 
-func _ready() -> void:
-	connect("body_entered", _on_body_entered)
+var ExplosionScene = preload("res://components/explosion.tscn")
 
+func take_damage():
+	print("target hit")
+	queue_free()
 
-func _on_body_entered(body):
-	print("hit by %s" % body)
-	if body is Rocket:
-		print("and it is a rocket")
-		body.explode()
-		queue_free()
+	var explosion = ExplosionScene.instantiate()
+	get_tree().current_scene.add_child(explosion)
+	explosion.position = global_position
+	explosion.rotation = global_rotation
