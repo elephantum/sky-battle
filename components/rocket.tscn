@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://lh3fi31fna77"]
+
+[ext_resource type="Script" uid="uid://cetgm4u405iq8" path="res://components/rocket.gd" id="1_jyevb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j8ivh"]
+size = Vector2(18.487885, 6.796631)
+
+[node name="Rocket" type="CharacterBody2D"]
+script = ExtResource("1_jyevb")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -9.961523
+offset_top = -4.0948896
+offset_right = 10.199274
+offset_bottom = 3.779561
+color = Color(0.9764706, 0.29411766, 0.28235295, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+offset_left = -10.700103
+offset_top = -6.2054634
+offset_right = -6.175872
+offset_bottom = 5.5771294
+color = Color(0.9764706, 0.29411766, 0.28235295, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_j8ivh")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
