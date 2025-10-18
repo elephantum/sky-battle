@@ -6,5 +6,6 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("fire"):
 		fire_right()
+		fire_left()
 
 	super._physics_process(delta)

@@ -15,6 +15,9 @@ var RocketScene = preload("res://components/rocket.tscn")
 @onready var cannon_right = [$CannonRight1, $CannonRight2]
 var current_cannon_right = 0
 
+@onready var cannon_left = [$CannonLeft1, $CannonLeft2]
+var current_cannon_left = 0
+
 const BASE_SPEED = 150  # 150 px/s speed
 #const BASE_SPEED = 0
 
@@ -39,7 +42,14 @@ func _ready() -> void:
 func fire_right() -> void:
 	var spawner = cannon_right[current_cannon_right]
 	current_cannon_right = (current_cannon_right + 1) % len(cannon_right)
+	fire_rocket_from_spawner(spawner)
 
+func fire_left() -> void:
+	var spawner = cannon_left[current_cannon_left]
+	current_cannon_left = (current_cannon_left + 1) % len(cannon_left)
+	fire_rocket_from_spawner(spawner)
+
+func fire_rocket_from_spawner(spawner) -> void:
 	var rocket = RocketScene.instantiate()
 	get_tree().current_scene.add_child(rocket)
 	rocket.start(spawner.global_position, spawner.global_rotation)
@@ -47,7 +57,7 @@ func fire_right() -> void:
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	
-	rotation += angular_speed * rot_direction * delta
+	rotation += angular_speed * rot_direction * (1 - acc_direction * 0.5) * delta
 	
 	if is_moving:
 		velocity = BASE_SPEED * Vector2.from_angle(rotation) * (1 + acc_direction * 0.5)

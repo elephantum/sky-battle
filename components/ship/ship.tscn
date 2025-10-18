@@ -42,9 +42,17 @@ rotation = 1.5707964
 shape = SubResource("RectangleShape2D_7ddre")
 
 [node name="CannonRight1" type="Marker2D" parent="."]
-position = Vector2(16, 34)
+position = Vector2(17, 32)
 rotation = 1.5707964
 
 [node name="CannonRight2" type="Marker2D" parent="."]
-position = Vector2(-17, 34)
+position = Vector2(-17, 32)
 rotation = 1.5707964
+
+[node name="CannonLeft1" type="Marker2D" parent="."]
+position = Vector2(16, -31)
+rotation = -1.5707964
+
+[node name="CannonLeft2" type="Marker2D" parent="."]
+position = Vector2(-16, -31)
+rotation = 4.712389
