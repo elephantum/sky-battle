@@ -1,9 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://bvucd73bi1yij"]
+[gd_scene load_steps=4 format=3 uid="uid://bvucd73bi1yij"]
 
 [ext_resource type="Script" uid="uid://da72smsoxgsdv" path="res://components/ship/ship.gd" id="1_dsbdu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7ddre"]
 size = Vector2(33, 114)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dsbdu"]
+font_size = 24
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Ship" type="CharacterBody2D"]
 script = ExtResource("1_dsbdu")
@@ -56,3 +61,22 @@ rotation = -1.5707964
 [node name="CannonLeft2" type="Marker2D" parent="."]
 position = Vector2(-16, -31)
 rotation = 4.712389
+
+[node name="HPLabel" type="Node2D" parent="."]
+
+[node name="HPLabelText" type="Label" parent="HPLabel"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = -11.5
+offset_right = 21.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "100%"
+label_settings = SubResource("LabelSettings_dsbdu")
+horizontal_alignment = 1
+vertical_alignment = 1

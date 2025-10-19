@@ -26,6 +26,8 @@ var angular_speed = PI / 4 # ~45 deg/s
 var rot_direction: float = 0
 var acc_direction: float = 0
 
+var current_hp = 50
+
 @onready var rects = [$ColorRect, $ColorRect2, $ColorRect3, $ColorRect4]
 func set_color(new_color) -> void:
 	color = new_color
@@ -54,6 +56,12 @@ func fire_rocket_from_spawner(spawner) -> void:
 	get_tree().current_scene.add_child(rocket)
 	rocket.start(spawner.global_position, spawner.global_rotation)
 
+@onready var hp_label = $HPLabel
+@onready var hp_label_text = $HPLabel/HPLabelText
+func _process(delta: float) -> void:
+	hp_label.rotation = -global_rotation
+	hp_label_text.text = "%s%%" % current_hp
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	
@@ -68,3 +76,17 @@ func _physics_process(delta: float) -> void:
 
 func take_damage() -> void:
 	print("Ship is hit")
+	current_hp -= 10
+	
+	if current_hp <= 0:
+		explode()
+
+var ExplosionScene = preload("res://components/explosion.tscn")
+
+func explode() -> void:
+	print("Ship goes boom")
+	queue_free()
+	var explosion = ExplosionScene.instantiate()
+	get_tree().current_scene.add_child(explosion)
+	explosion.position = global_position
+	explosion.rotation = global_rotation
